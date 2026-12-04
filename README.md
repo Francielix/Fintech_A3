@@ -18,7 +18,7 @@ Byte de configuração: 4050468827 mod 256 = 219 = `0xDB`. Nibble de conformidad
 
 ## O que foi feito
 
-O trabalho analisa os dados de uma fintech fictícia para achar sinais de fraude. Os três arquivos CSV foram gerados com a semente da equipe, e o código foi escrito em Python usando Pandas e NumPy, sem `for` nem `while` sobre linhas.
+O trabalho analisa os dados de uma fintech fictícia para achar sinais de fraude. Os três arquivos CSV foram gerados com a semente da equipe, e o código foi escrito em Python usando Pandas e NumPy, sem `for` sobre linhas.
 
 **Etapa 1 – Bits e conjuntos.** Em cada dispositivo pegamos os 4 bits de baixo da flag (AND com `0x0F`) e comparamos com `0x0B` usando XOR. Se o resultado é 0, o acesso está íntegro. Deram 5 íntegros e 90 violados. Também procuramos dispositivos usados por mais de uma conta, e no arquivo de dispositivos não há nenhum.
 
