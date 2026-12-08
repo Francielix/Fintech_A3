@@ -22,16 +22,27 @@ Uma fintech fictícia, três tabelas e uma pergunta: **onde estão os sinais de 
 Semente da equipe (soma dos RAs): **4050468827**  
 Byte de configuração: 4050468827 mod 256 = 219 = `0xDB`. Nibble de conformidade: `0x0B` (11).
 
-## Visão geral do pipeline
+
+## Pipeline de análise
+
+O projeto foi dividido em quatro etapas de análise, utilizando três arquivos CSV como base para o processamento dos dados e a investigação de possíveis padrões suspeitos nas transações financeiras.
 
 ```mermaid
-flowchart LR
-    A["3 arquivos CSV"] --> B["Etapa 1<br>Bits e conjuntos"]
-    A --> C["Etapa 2<br>Joins e conjuntos de contas"]
-    C --> D["Etapa 3<br>Combinatória e estatística"]
-    A --> E["Etapa 4<br>Matriz de adjacência e grafo"]
+flowchart TD
+    A["3 arquivos CSV"] --> B["Etapa 1<br/>Bits e conjuntos"]
+    A --> C["Etapa 2<br/>Joins e conjuntos de contas"]
+    A --> D["Etapa 3<br/>Combinatória e estatística"]
+    A --> E["Etapa 4<br/>Matriz de adjacência e grafo"]
     E --> F["grafo_fraude_etapa4.png"]
 ```
+
+### Etapas do processamento
+
+- **Etapa 1 – Bits e conjuntos:** aplicação de operações bitwise e conceitos de conjuntos.
+- **Etapa 2 – Joins e conjuntos de contas:** integração dos dados e análise das relações entre as contas.
+- **Etapa 3 – Combinatória e estatística:** aplicação de conceitos matemáticos e estatísticos para análise das transações.
+- **Etapa 4 – Matriz de adjacência e grafo:** representação das relações entre os elementos por meio de grafos, com geração da imagem `grafo_fraude_etapa4.png`.
+
 
 ## Estrutura do repositório
 
