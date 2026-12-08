@@ -50,6 +50,7 @@ flowchart TD
 Fintech_A3/
 ├── README.md
 ├── requirements.txt
+├── gerador_fintech.py
 ├── .gitignore
 ├── data/
 │   ├── contas_clientes.csv
@@ -90,7 +91,7 @@ Fintech_A3/
 ## Como executar
 
 ```bash
-git clone [https://github.com/Francielix/Fintech_A3.git](https://github.com/Francielix/Fintech_A3.git)
+git clone https://github.com/Francielix/Fintech_A3.git
 cd Fintech_A3
 pip install -r requirements.txt
 jupyter notebook notebooks/projeto_a3_fintech.ipynb
@@ -114,7 +115,7 @@ Cada dispositivo tem uma flag de segurança em hexadecimal. Só os 4 bits de bai
 **Resultado:**
 - ✅ **5** acessos íntegros
 - ❌ **90** acessos violados
-- Dispositivos usados por mais de uma conta: **nenhum** no arquivo de dispositivos
+- Dispositivos usados por mais de uma conta: **nenhum** no arquivo `dispositivos_autenticados.csv` (cada `id_device` aparece uma única vez) e **95 de 95** no log transacional (`transacoes_financeiras.csv`), onde cada aparelho aparece ligado a várias contas de origem
 
 **Como interpretar:** quase todos os acessos (90 de 95) fogem do padrão de conformidade da equipe, o que torna o conjunto de dispositivos pouco confiável como fonte de autenticação.
 
