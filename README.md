@@ -4,12 +4,11 @@
 ![Pandas](https://img.shields.io/badge/Pandas-NumPy-150458?logo=pandas&logoColor=white)
 ![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-F37626?logo=jupyter&logoColor=white)
 
-
 **FinTech Analytics (EQ03)**
 
 Matemática Computacional Aplicada, UniFG, Prof. Ciro Chaves.
 
-Uma fintech fictícia, três tabelas e uma pergunta: **onde estão os sinais de fraude?** Este projeto responde usando operações com bits, teoria de conjuntos, joins, combinatória, estatística e teoria dos grafos, tudo com Pandas e NumPy, sem `for` sobre linhas. 
+Uma fintech fictícia, três tabelas e uma pergunta: **onde estão os sinais de fraude?** Este projeto responde usando operações com bits, teoria de conjuntos, joins, combinatória, estatística e teoria dos grafos, tudo com Pandas e NumPy, sem `for` sobre linhas.
 
 ## Equipe EQ03
 
@@ -20,24 +19,23 @@ Uma fintech fictícia, três tabelas e uma pergunta: **onde estão os sinais de 
 | Flávio Eliel Pinto Lima | 1012613631 | CCP |
 | Franciele Couto Costa Souza | 1012615372 | ADS |
 
-Semente da equipe (soma dos RAs): **4050468827**
+Semente da equipe (soma dos RAs): **4050468827**  
 Byte de configuração: 4050468827 mod 256 = 219 = `0xDB`. Nibble de conformidade: `0x0B` (11).
 
-
-##  Visão geral do pipeline
+## Visão geral do pipeline
 
 ```mermaid
 flowchart LR
-    A[3 arquivos CSV] --> B[Etapa 1<br/>Bits e conjuntos]
-    A --> C[Etapa 2<br/>Joins e conjuntos de contas]
-    C --> D[Etapa 3<br/>Combinatória e estatística]
-    A --> E[Etapa 4<br/>Matriz de adjacência e grafo]
-    E --> F[grafo_fraude_etapa4.png]
+    A["3 arquivos CSV"] --> B["Etapa 1<br>Bits e conjuntos"]
+    A --> C["Etapa 2<br>Joins e conjuntos de contas"]
+    C --> D["Etapa 3<br>Combinatória e estatística"]
+    A --> E["Etapa 4<br>Matriz de adjacência e grafo"]
+    E --> F["grafo_fraude_etapa4.png"]
 ```
 
 ## Estrutura do repositório
 
-```
+```text
 Fintech_A3/
 ├── README.md
 ├── requirements.txt
@@ -69,7 +67,7 @@ Fintech_A3/
 | | `alerta_fraude` | 1 se a transação gerou alerta, 0 se não |
 | | `id_device` | Dispositivo usado na transação |
 
---- 
+---
 
 ## Tecnologias
 
@@ -81,7 +79,7 @@ Fintech_A3/
 ## Como executar
 
 ```bash
-git clone https://github.com/Francielix/Fintech_A3.git
+git clone [https://github.com/Francielix/Fintech_A3.git](https://github.com/Francielix/Fintech_A3.git)
 cd Fintech_A3
 pip install -r requirements.txt
 jupyter notebook notebooks/projeto_a3_fintech.ipynb
@@ -91,7 +89,7 @@ O notebook lê os CSVs de `../data/` e salva o grafo em `../images/`, então ele
 
 ## O que foi feito
 
-## Etapa 1 – Bits e conjuntos.
+### Etapa 1 – Bits e conjuntos
 
 Cada dispositivo tem uma flag de segurança em hexadecimal. Só os 4 bits de baixo (o *nibble*) importam para a conformidade. Para checar, isolamos esses bits com `AND 0x0F` e comparamos com `0x0B` usando `XOR`: se o resultado é 0, os bits são idênticos.
 
@@ -134,7 +132,6 @@ Comparação entre contas cadastradas e contas que enviaram transações:
 
 A diferença simétrica confere com a união menos a interseção (127 − 100 = 27).
 
-
 ### Etapa 3: Combinatória e estatística
 
 - Multiplicando tipos de conta, regiões, faixas de horário e estar ou não acima do limite, chegamos a **96 perfis possíveis**. Destes, **33 não aparecem** nos dados.
@@ -142,7 +139,6 @@ A diferença simétrica confere com a união menos a interseção (127 − 100 =
 - Na comparação entre média e mediana por região, o **Centro-Oeste** tem a maior diferença (**R$ 2.065,41**).
 
 **Como interpretar:** quando a média fica bem acima da mediana, poucas transações muito altas estão puxando a média para cima. É exatamente o tipo de comportamento que merece atenção numa auditoria.
-
 
 ### Etapa 4: Grafo
 
