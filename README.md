@@ -172,6 +172,11 @@ Montamos a matriz de adjacência das contas `CTA_1000` a `CTA_1009` e procuramos
 
 ![Grafo de fraude, Etapa 4](images/grafo_fraude_etapa4.png)
 
+**Nota sobre nomes de arquivos, colunas e métricas:** 
+Os arquivos e colunas seguem exatamente a estrutura gerada pela base da equipe, com algumas diferenças de nomenclatura em relação ao guia: dispositivos_autenticados.csv e id_device (equivalentes a sessoes_dispositivos.csv e id_dispositivo), limite_operacional (equivalente a limite_diario), PF_Varejo, PF_Prime, PJ_MEI e PJ_Corporate em tipo_conta, id_conta_origem e id_conta_destino para origem e destino das transações, e alerta_fraude (equivalente a alerta_sistema). 
+
+A métrica codd_retro_idx não vem pronta no gerador e foi calculada no notebook pela dispersão relativa ((Média - Mediana) / Mediana) * 100.
+
 ## Contexto acadêmico
 
 Trabalho desenvolvido na disciplina de **Matemática Computacional Aplicada**, no Centro Universitário UniFG, sob orientação do **Prof. Ciro Chaves**.
