@@ -1,8 +1,15 @@
-# Fintech_A3
+# Fintech_A3 : Auditoria Forense de Transações
 
-FinTech Analytics (EQ03)
+![Python](https://img.shields.io/badge/Python-3.x-blue?logo=python&logoColor=white)
+![Pandas](https://img.shields.io/badge/Pandas-NumPy-150458?logo=pandas&logoColor=white)
+![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-F37626?logo=jupyter&logoColor=white)
+
+
+**FinTech Analytics (EQ03)**
 
 Matemática Computacional Aplicada, UniFG, Prof. Ciro Chaves.
+
+Uma fintech fictícia, três tabelas e uma pergunta: **onde estão os sinais de fraude?** Este projeto responde usando operações com bits, teoria de conjuntos, joins, combinatória, estatística e teoria dos grafos, tudo com Pandas e NumPy, sem `for` sobre linhas. 
 
 ## Equipe EQ03
 
@@ -16,19 +23,148 @@ Matemática Computacional Aplicada, UniFG, Prof. Ciro Chaves.
 Semente da equipe (soma dos RAs): **4050468827**
 Byte de configuração: 4050468827 mod 256 = 219 = `0xDB`. Nibble de conformidade: `0x0B` (11).
 
+
+##  Visão geral do pipeline
+
+```mermaid
+flowchart LR
+    A[3 arquivos CSV] --> B[Etapa 1<br/>Bits e conjuntos]
+    A --> C[Etapa 2<br/>Joins e conjuntos de contas]
+    C --> D[Etapa 3<br/>Combinatória e estatística]
+    A --> E[Etapa 4<br/>Matriz de adjacência e grafo]
+    E --> F[grafo_fraude_etapa4.png]
+```
+
+## Estrutura do repositório
+
+```
+Fintech_A3/
+├── README.md
+├── requirements.txt
+├── .gitignore
+├── data/
+│   ├── contas_clientes.csv
+│   ├── dispositivos_autenticados.csv
+│   └── transacoes_financeiras.csv
+├── notebooks/
+│   └── projeto_a3_fintech.ipynb
+└── images/
+    └── grafo_fraude_etapa4.png
+```
+
+## Dicionário de dados (colunas usadas no projeto)
+
+| Arquivo | Coluna | O que representa |
+|---------|--------|------------------|
+| `contas_clientes.csv` | `id_conta` | Identificador da conta cadastrada |
+| | `tipo_conta` | Perfil da conta (ex.: PF_Varejo) |
+| | `regiao` | Região da conta |
+| | `limite_operacional` | Limite de valor por transação |
+| `dispositivos_autenticados.csv` | `id_device` | Identificador do dispositivo |
+| | `id_conta` | Conta associada ao dispositivo |
+| | `flag_seguranca_hex` | Flag de segurança em hexadecimal (ex.: `0xDB`) |
+| `transacoes_financeiras.csv` | `id_conta_origem` / `id_conta_destino` | Quem enviou e quem recebeu |
+| | `valor` | Valor da transferência (R$) |
+| | `faixa_horaria` | Período do dia (ex.: Madrugada) |
+| | `alerta_fraude` | 1 se a transação gerou alerta, 0 se não |
+| | `id_device` | Dispositivo usado na transação |
+
+--- 
+
+## Tecnologias
+
+- Python
+- Pandas e NumPy (operações vetorizadas)
+- NetworkX e Matplotlib (grafo da Etapa 4)
+- Jupyter Notebook
+
+## Como executar
+
+```bash
+git clone https://github.com/Francielix/Fintech_A3.git
+cd Fintech_A3
+pip install -r requirements.txt
+jupyter notebook notebooks/projeto_a3_fintech.ipynb
+```
+
+O notebook lê os CSVs de `../data/` e salva o grafo em `../images/`, então ele deve ser aberto de dentro da pasta `notebooks/`.
+
 ## O que foi feito
 
-O trabalho analisa os dados de uma fintech fictícia para achar sinais de fraude. Os três arquivos CSV foram gerados com a semente da equipe, e o código foi escrito em Python usando Pandas e NumPy, sem `for` sobre linhas.
+## Etapa 1 – Bits e conjuntos.
 
-**Etapa 1 – Bits e conjuntos.** Em cada dispositivo pegamos os 4 bits de baixo da flag (AND com `0x0F`) e comparamos com `0x0B` usando XOR. Se o resultado é 0, o acesso está íntegro. Deram 5 íntegros e 90 violados. Também procuramos dispositivos usados por mais de uma conta, e no arquivo de dispositivos não há nenhum.
+Cada dispositivo tem uma flag de segurança em hexadecimal. Só os 4 bits de baixo (o *nibble*) importam para a conformidade. Para checar, isolamos esses bits com `AND 0x0F` e comparamos com `0x0B` usando `XOR`: se o resultado é 0, os bits são idênticos.
 
-**Etapa 2 – Joins.** Juntamos as transações com o cadastro de duas formas. O INNER JOIN ficou com 1456 linhas e o LEFT JOIN com 1500. As 44 linhas de diferença são transferências de 7 contas que não existem no cadastro (CTA_8801 a CTA_8807), num total de R$ 93.307,57. Depois comparamos o conjunto de contas cadastradas (120) com o de contas que enviaram transações (107): 20 ficaram ociosas e 7 eram clandestinas. A diferença simétrica deu 27, que bate com a união (127) menos a interseção (100).
+**Exemplo** (valores ilustrativos):
 
-**Etapa 3 – Combinatória e estatística.** Multiplicando os tipos de conta, regiões, faixas de horário e estar ou não acima do limite, chegamos a 96 perfis possíveis. Destes, 33 não aparecem nos dados. Na probabilidade condicional de alerta, o maior valor foi Madrugada com PF_Varejo (54,55%). Na comparação entre média e mediana por região, o Centro-Oeste tem a maior diferença (R$ 2.065,41), o que indica transações muito altas puxando a média.
+| Flag | `AND 0x0F` | `XOR 0x0B` | Resultado |
+|------|-----------|-----------|-----------|
+| `0xDB` | `0x0B` | `0x00` | ✅ Íntegro |
+| `0xA7` | `0x07` | `0x0C` | ❌ Acesso violado |
 
-**Etapa 4 – Grafo.** Montamos a matriz de adjacência das contas CTA_1000 a CTA_1009 e procuramos três padrões:
-- auto-transferência na CTA_1001 (diagonal da matriz);
-- transferências nos dois sentidos entre CTA_1000 e CTA_1002 e entre CTA_1003 e CTA_1004;
-- um triângulo CTA_1005 → CTA_1006 → CTA_1007 → CTA_1005.
+**Resultado:**
+- ✅ **5** acessos íntegros
+- ❌ **90** acessos violados
+- Dispositivos usados por mais de uma conta: **nenhum** no arquivo de dispositivos
 
-O grafo com esses nós destacados foi salvo em `grafo_fraude_etapa4.png`.
+**Como interpretar:** quase todos os acessos (90 de 95) fogem do padrão de conformidade da equipe, o que torna o conjunto de dispositivos pouco confiável como fonte de autenticação.
+
+### Etapa 2: Joins
+
+Juntamos as transações com o cadastro de duas formas:
+
+| Tipo de join | Linhas |
+|--------------|--------|
+| INNER JOIN | 1456 |
+| LEFT JOIN | 1500 |
+
+As **44 linhas** de diferença são transferências de **7 contas que não existem no cadastro** (`CTA_8801` a `CTA_8807`), num total de **R$ 93.307,57**.
+
+Comparação entre contas cadastradas e contas que enviaram transações:
+
+| Conjunto | Quantidade |
+|----------|-----------|
+| Contas cadastradas | 120 |
+| Contas que enviaram transações | 107 |
+| Ociosas (cadastradas, sem transação) | 20 |
+| Clandestinas (transação, sem cadastro) | 7 |
+| Diferença simétrica | 27 |
+| União | 127 |
+| Interseção | 100 |
+
+A diferença simétrica confere com a união menos a interseção (127 − 100 = 27).
+
+
+### Etapa 3: Combinatória e estatística
+
+- Multiplicando tipos de conta, regiões, faixas de horário e estar ou não acima do limite, chegamos a **96 perfis possíveis**. Destes, **33 não aparecem** nos dados.
+- Na probabilidade condicional de alerta, o maior valor foi **Madrugada com PF_Varejo (54,55%)**.
+- Na comparação entre média e mediana por região, o **Centro-Oeste** tem a maior diferença (**R$ 2.065,41**).
+
+**Como interpretar:** quando a média fica bem acima da mediana, poucas transações muito altas estão puxando a média para cima. É exatamente o tipo de comportamento que merece atenção numa auditoria.
+
+
+### Etapa 4: Grafo
+
+Montamos a matriz de adjacência das contas `CTA_1000` a `CTA_1009` e procuramos três padrões suspeitos:
+
+| Padrão | Contas envolvidas |
+|--------|-------------------|
+| Auto-transferência (diagonal da matriz) | `CTA_1001` |
+| Transferências nos dois sentidos | `CTA_1000` ↔ `CTA_1002` e `CTA_1003` ↔ `CTA_1004` |
+| Triângulo (ciclo) | `CTA_1005` → `CTA_1006` → `CTA_1007` → `CTA_1005` |
+
+**Legenda das cores do grafo:**
+
+| Cor | Significado |
+|-----|-------------|
+| 🔴 Vermelho | Faz parte de um triângulo (A→B→C→A) |
+| 🟠 Laranja | Transfere nos dois sentidos com outra conta (A↔B) |
+| 🟣 Roxo | Auto-transferência (A→A) |
+| 🔵 Azul claro | Sem padrão suspeito |
+
+![Grafo de fraude, Etapa 4](images/grafo_fraude_etapa4.png)
+
+## Contexto acadêmico
+
+Trabalho desenvolvido na disciplina de **Matemática Computacional Aplicada**, no Centro Universitário UniFG, sob orientação do **Prof. Ciro Chaves**.
